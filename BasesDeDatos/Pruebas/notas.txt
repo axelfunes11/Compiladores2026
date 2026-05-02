@@ -1,0 +1,7 @@
+TABLA: notas
+COLUMNAS:
+id | nombre | edad | score
+
+FILAS:
+1 | Juan | 20 | 88.00
+

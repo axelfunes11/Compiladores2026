@@ -1,0 +1,10 @@
+TABLA: profesores
+COLUMNAS:
+id | nombre | curso | salario
+
+FILAS:
+1 | Luis | Compiladores | 5000.00
+2 | Marta | Bases de Datos | 5200.00
+3 | Carlos | Programacion | 4800.00
+4 | Andrea | Redes | 5100.00
+5 | Sofia | Sistemas Operativos | 5300.00

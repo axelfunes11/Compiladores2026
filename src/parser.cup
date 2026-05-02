@@ -1,0 +1,223 @@
+import java_cup.runtime.Symbol;
+
+parser code {:
+    private ErrorCollector collector;
+
+    public parser(java_cup.runtime.Scanner s, ErrorCollector collector) {
+        super(s);
+        this.collector = collector;
+    }
+
+    private void registerSyntaxError(Symbol token) {
+        if (collector == null || collector.hasSyntaxErrors()) {
+            return;
+        }
+
+        int line = 0;
+        int column = 0;
+        String lexeme = "EOF";
+        String message;
+
+        if (token != null) {
+            line = token.left;
+            column = token.right;
+
+            if (token.value != null) {
+                lexeme = token.value.toString();
+            } else {
+                lexeme = tokenName(token);
+            }
+        }
+
+        if (token == null || token.sym == sym.EOF) {
+            message = "Error sint\u00E1ctico: fin de sentencia inesperado.";
+            lexeme = "EOF";
+        } else {
+            message = "Error sint\u00E1ctico cerca de '" + lexeme + "'.";
+        }
+
+        collector.addSyntaxError(line, column, lexeme, message);
+    }
+
+    private String tokenName(Symbol token) {
+        if (token == null) return "EOF";
+
+        switch (token.sym) {
+            case sym.CREATE: return "CREATE";
+            case sym.TABLE: return "TABLE";
+            case sym.SELECT: return "SELECT";
+            case sym.FROM: return "FROM";
+            case sym.WHERE: return "WHERE";
+            case sym.UPDATE: return "UPDATE";
+            case sym.SET: return "SET";
+            case sym.INSERT: return "INSERT";
+            case sym.INTO: return "INTO";
+            case sym.VALUES: return "VALUES";
+            case sym.JOIN: return "JOIN";
+            case sym.ON: return "ON";
+            case sym.AS: return "AS";
+            case sym.INT_TYPE: return "INT";
+            case sym.VARCHAR_TYPE: return "VARCHAR";
+            case sym.DATETIME_TYPE: return "DATETIME";
+            case sym.DECIMAL_TYPE: return "DECIMAL";
+            case sym.CONTEO: return "CONTEO";
+            case sym.LPAREN: return "(";
+            case sym.RPAREN: return ")";
+            case sym.COMMA: return ",";
+            case sym.SEMICOLON: return ";";
+            case sym.DOT: return ".";
+            case sym.STAR: return "*";
+            case sym.EQUALS: return "=";
+            case sym.ID: return "IDENTIFICADOR";
+            case sym.NUMBER: return "N\u00DAMERO";
+            case sym.STRING: return "CADENA";
+            case sym.INVALID: return "TOKEN_INV\u00C1LIDO";
+            default: return "TOKEN";
+        }
+    }
+
+    @Override
+    public void report_error(String message, Object info) {
+        // Se evita imprimir errores automáticos por consola.
+    }
+
+    @Override
+    public void syntax_error(Symbol cur_token) {
+        registerSyntaxError(cur_token);
+    }
+
+    @Override
+    public void unrecovered_syntax_error(Symbol cur_token) throws Exception {
+        registerSyntaxError(cur_token);
+        throw new Exception("Error sint\u00E1ctico no recuperable.");
+    }
+:};
+
+terminal CREATE, TABLE, SELECT, FROM, WHERE, UPDATE, SET, INSERT, INTO, VALUES, JOIN, ON, AS;
+terminal INT_TYPE, VARCHAR_TYPE, DATETIME_TYPE, DECIMAL_TYPE, CONTEO;
+terminal LPAREN, RPAREN, COMMA, SEMICOLON, DOT, STAR, EQUALS;
+terminal String ID, NUMBER, STRING, INVALID;
+
+non terminal program, statement_list, statement;
+non terminal create_stmt, column_def_list, column_def, data_type;
+non terminal select_stmt, select_list, field_list, from_clause, table_ref, optional_alias, join_list, join_clause;
+non terminal update_stmt, assignment_list, assignment, optional_where;
+non terminal insert_stmt, optional_insert_columns, insert_source, identifier_list, value_list;
+non terminal condition, operand, value, field_ref, identifier, literal;
+
+start with program;
+
+program ::= statement_list
+          ;
+
+statement_list ::= statement_list statement
+                 | statement
+                 ;
+
+statement ::= create_stmt SEMICOLON
+            | select_stmt SEMICOLON
+            | update_stmt SEMICOLON
+            | insert_stmt SEMICOLON
+            ;
+
+create_stmt ::= CREATE TABLE identifier LPAREN column_def_list RPAREN
+              ;
+
+column_def_list ::= column_def_list COMMA column_def
+                  | column_def
+                  ;
+
+column_def ::= identifier data_type
+             ;
+
+data_type ::= INT_TYPE
+            | DATETIME_TYPE
+            | VARCHAR_TYPE LPAREN NUMBER RPAREN
+            | DECIMAL_TYPE LPAREN NUMBER COMMA NUMBER RPAREN
+            ;
+
+select_stmt ::= SELECT select_list from_clause join_list
+              ;
+
+select_list ::= STAR
+              | CONTEO LPAREN STAR RPAREN
+              | field_list
+              ;
+
+field_list ::= field_list COMMA field_ref
+             | field_ref
+             ;
+
+from_clause ::= FROM table_ref
+              ;
+
+table_ref ::= identifier optional_alias
+            ;
+
+optional_alias ::= 
+                 | identifier
+                 | AS identifier
+                 ;
+
+join_list ::= join_list join_clause
+            | 
+            ;
+
+join_clause ::= JOIN table_ref ON LPAREN condition RPAREN
+              | JOIN table_ref ON condition
+              ;
+
+update_stmt ::= UPDATE identifier SET assignment_list optional_where
+              ;
+
+assignment_list ::= assignment_list COMMA assignment
+                  | assignment
+                  ;
+
+assignment ::= field_ref EQUALS value
+             ;
+
+optional_where ::= 
+                 | WHERE condition
+                 ;
+
+insert_stmt ::= INSERT INTO identifier optional_insert_columns insert_source
+              ;
+
+optional_insert_columns ::= 
+                          | LPAREN identifier_list RPAREN
+                          ;
+
+insert_source ::= VALUES LPAREN value_list RPAREN
+                | select_stmt
+                ;
+
+identifier_list ::= identifier_list COMMA identifier
+                  | identifier
+                  ;
+
+value_list ::= value_list COMMA value
+             | value
+             ;
+
+condition ::= operand EQUALS operand
+            ;
+
+operand ::= field_ref
+          | literal
+          ;
+
+value ::= literal
+        | field_ref
+        ;
+
+literal ::= NUMBER
+          | STRING
+          ;
+
+field_ref ::= identifier
+            | identifier DOT identifier
+            ;
+
+identifier ::= ID
+             ;

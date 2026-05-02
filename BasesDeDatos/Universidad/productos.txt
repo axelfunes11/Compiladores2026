@@ -1,0 +1,10 @@
+TABLA: productos
+COLUMNAS:
+id | nombre | precio | stock
+
+FILAS:
+1 | Laptop | 7500.00 | 10
+2 | Mouse | 150.00 | 50
+3 | Teclado | 275.00 | 30
+4 | Monitor | 1250.00 | 12
+5 | USB 64GB | 85.00 | 40

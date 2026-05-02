@@ -1,0 +1,5 @@
+TABLA: materias
+COLUMNAS:
+id | nombre | edad | score
+
+FILAS:

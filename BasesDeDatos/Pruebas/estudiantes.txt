@@ -1,0 +1,16 @@
+TABLA: estudiantes
+COLUMNAS:
+id | nombre | edad | score
+
+FILAS:
+1 | Juan | 20 | 88.00
+1 | Juan | 20 | 88.00
+3 | Axel | 210 | 88.00
+3 | Axel | 210 | 88.00
+3 | Axel | 210 | 88.00
+3 | Axel | 210 | 88.00
+1 | Juan | 20 | 88.00
+2 | Axel | 27 | 100.00
+4 | Axel10 | 27 | 100.00
+5 | Axel2 | 27 | 100.00
+6 | Axel3 | 27 | 100.00

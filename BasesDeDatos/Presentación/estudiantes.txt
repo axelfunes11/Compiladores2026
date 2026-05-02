@@ -1,0 +1,6 @@
+TABLA: estudiantes
+COLUMNAS:
+ID | NOMBRE | EDAD | PESO
+
+FILAS:
+1 | Axel | 122 | 150.20

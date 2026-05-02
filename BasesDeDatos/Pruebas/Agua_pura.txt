@@ -1,0 +1,14 @@
+TABLA: Agua_pura
+COLUMNAS:
+id | nombre | edad | bolsas
+
+FILAS:
+1 | Oscar | 34 | 1500
+1 | Oscar | 34 | 1500
+2 | Estuardo | 25 | 1500
+3 | Sender | 35 | 1500
+4 | Douglas | 22 | 1500
+1 | Oscar | 34 | 1500
+2 | Estuardo | 25 | 1500
+3 | Sender | 35 | 1500
+4 | Douglas | 22 | 1500

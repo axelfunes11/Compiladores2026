@@ -1,0 +1,5 @@
+TABLA: bancos
+COLUMNAS:
+id | nombre | edad | score
+
+FILAS:

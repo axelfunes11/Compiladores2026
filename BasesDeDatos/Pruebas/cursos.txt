@@ -1,0 +1,5 @@
+TABLA: cursos
+COLUMNAS:
+id | nombre | edad | score
+
+FILAS:
